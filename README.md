@@ -6,7 +6,7 @@ One analog joystick drives two applications on the RP2350. It moves a computer p
 
 [![USB mouse demo showing the joystick, breadboard and desktop as Firefox opens](media/preview.gif)](https://raw.githubusercontent.com/JackiseY/joystick-hid-controller/main/media/joystick-mouse.mp4)
 
-**[Open the full USB mouse demo · 28.6 s](https://raw.githubusercontent.com/JackiseY/joystick-hid-controller/main/media/joystick-mouse.mp4)** · [Download MP4](https://github.com/JackiseY/joystick-hid-controller/raw/refs/heads/main/media/joystick-mouse.mp4)
+**[Open the full USB mouse demo · 28.6 s](https://raw.githubusercontent.com/JackiseY/joystick-hid-controller/main/media/joystick-mouse.mp4)** · **[Project poster (PDF)](docs/ECE362_Team57_Poster.pdf)** · [Download MP4](https://github.com/JackiseY/joystick-hid-controller/raw/refs/heads/main/media/joystick-mouse.mp4)
 
 The recording shows the breadboard prototype controlling a desktop. Watch the pointer move across the editor and open Firefox at about 13 seconds.
 
