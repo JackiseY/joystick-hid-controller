@@ -147,78 +147,6 @@ static void read_joystick(int8_t *dx_out, int8_t *dy_out)
 }
 
 //--------------------------------------------------------------------+
-// USER LED
-//--------------------------------------------------------------------+
-/*
-void init_user_led() {
-    // initialize user led
-    gpio_init(USER_LED);
-    gpio_set_dir(USER_LED, true);
-    gpio_put(USER_LED, 0); // initialize to low initially
-}
-
-void init_gpio_irq() {
-    u_int32_t mask = (0b1 << PIN_LEFT_BTN) | (0b1 << PIN_JOYSTICK_BTN) | (0b1 << PIN_RIGHT_BTN);
-    gpio_add_raw_irq_handler_masked(mask, gpio_isr);
-    // enable BANK0 IRQ interrupt
-    irq_set_enabled(IO_IRQ_BANK0, true);
-    // enable the GPIO IRQ for both pins
-    gpio_set_irq_enabled(PIN_LEFT_BTN, GPIO_IRQ_EDGE_RISE, true);
-    gpio_set_irq_enabled(PIN_JOYSTICK_BTN, GPIO_IRQ_EDGE_RISE, true);
-    gpio_set_irq_enabled(PIN_RIGHT_BTN, GPIO_IRQ_EDGE_RISE, true);
-}
-
-void gpio_isr() {
-    if (gpio_get_irq_event_mask(PIN_LEFT_BTN) & GPIO_IRQ_EDGE_RISE) {
-       gpio_acknowledge_irq(PIN_LEFT_BTN, GPIO_IRQ_EDGE_RISE);
-       // handle the IRQ
-       // turn on user light
-       gpio_put(USER_LED, 1);
-
-    } else if (gpio_get_irq_event_mask(PIN_JOYSTICK_BTN) &  GPIO_IRQ_EDGE_RISE) {
-       gpio_acknowledge_irq(PIN_JOYSTICK_BTN, GPIO_IRQ_EDGE_RISE);
-      // handle the IRQ
-      gpio_put(USER_LED, 1);
-    } else if (gpio_get_irq_event_mask(PIN_RIGHT_BTN) &  GPIO_IRQ_EDGE_RISE) {
-       gpio_acknowledge_irq(PIN_RIGHT_BTN, GPIO_IRQ_EDGE_RISE);
-      // handle the IRQ
-      gpio_put(USER_LED, 1);
-    }
-
-    // flash the light on for 5ms
-    // one shot timer
-    init_led_timer();
-}
-
-init_led_timer(){
-  int ALARM_NUM1 = 1;
-  hw_set_bits(&timer0_hw->inte, 1u << ALARM_NUM1);
-
-  int ALARM_IRQ1 = timer_hardware_alarm_get_irq_num(timer0_hw, ALARM_NUM1);
-  irq_set_exclusive_handler(ALARM_IRQ1, led_isr);
-
-  irq_set_enabled(ALARM_IRQ1, true);
-
-  uint32_t delay1 = 5000;
-  uint64_t target1 = timer0_hw->timerawl + delay1;
-
-  timer0_hw->alarm[ALARM_NUM1] = (uint32_t) target1;
-}
-*/
-/*
-led_isr(){
-  hw_clear_bits(&timer0_hw->intr, 1u << 1);
-
-  uint32_t mask = 1u << USER_LED;
-  gpio_put(USER_LED, 0);
-}
-*/
-
-//--------------------------------------------------------------------+
-// Blinking Task
-//--------------------------------------------------------------------+
-
-//--------------------------------------------------------------------+
 // MACRO CONSTANT TYPEDEF PROTYPES
 //--------------------------------------------------------------------+
 
@@ -634,8 +562,6 @@ int main(void) {
 
   init_hid_task_timer();
   
-  //init_user_led();
-  //init_gpio_irq();
 
   //init_pwm_static(blink_interval_us, blink_interval_us / 2); // Start out with 500/1000, 50%
   //init_pwm_irq(); // Initialize PWM IRQ for variable duty cycle
